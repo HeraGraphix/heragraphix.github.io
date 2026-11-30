@@ -49,7 +49,7 @@ HERA_CONFIG = {
     "max_feed_items": 100,
     "max_json_items": 100,
     "max_notifications_per_day": 15,
-    "max_notifications_per_hour": 2,
+    "max_notifications_per_hour": 3,
     "minimum_scan_gap_minutes": 7,
     "high_priority_gap_minutes": 20,
     "urgent_gap_minutes": 3,
@@ -68,26 +68,30 @@ def get_now_sl():
     return datetime.now(SL_TIMEZONE)
 
 def http_get(url, timeout=20):
-    # 1. Primary: curl_cffi with Chrome browser TLS impersonation
+    # 1. Primary: curl_cffi with Chrome/Safari browser TLS impersonation
     try:
         from curl_cffi import requests as cffi_requests
-        resp = cffi_requests.get(
-            url,
-            impersonate='chrome124',
-            timeout=timeout,
-            verify=True,
-            headers={'Accept-Language': 'si,en-US;q=0.9,en;q=0.8'}
-        )
-        if resp.status_code == 200:
-            if resp.content:
-                try:
-                    return resp.content.decode('utf-8')
-                except Exception:
-                    return resp.text
-        else:
-            print(f"cffi notice: GET {url} status {resp.status_code}")
+        for profile in ('chrome124', 'chrome120', 'safari17_0'):
+            try:
+                resp = cffi_requests.get(
+                    url,
+                    impersonate=profile,
+                    timeout=timeout,
+                    verify=True,
+                    headers={'Accept-Language': 'si,en-US;q=0.9,en;q=0.8'}
+                )
+                if resp.status_code == 200 and resp.content:
+                    try:
+                        return resp.content.decode('utf-8')
+                    except Exception:
+                        return resp.text
+                print(f"cffi notice ({profile}): GET {url} status {resp.status_code}")
+                if resp.status_code in (404, 410):
+                    return None
+            except Exception as e:
+                print(f"cffi notice ({profile}): GET {url} error: {e}")
     except Exception as e:
-        print(f"cffi notice: GET {url} error: {e}")
+        print(f"cffi import notice: {e}")
 
     # 2. Fallback: Standard requests Session
     try:
@@ -101,10 +105,10 @@ def http_get(url, timeout=20):
     except Exception:
         pass
 
-    # 3. Fallback: curl CLI
+    # 3. Fallback: curl CLI (fail on HTTP >= 400 so 403 challenge pages are not returned)
     try:
         import subprocess
-        cmd = ['curl', '-s', '-L', '--compressed', '--max-time', str(timeout), url]
+        cmd = ['curl', '-s', '-f', '-L', '--compressed', '--max-time', str(timeout), url]
         res = subprocess.run(cmd, capture_output=True, text=True, encoding='utf-8', errors='ignore')
         if res.returncode == 0 and res.stdout and len(res.stdout.strip()) > 20:
             return res.stdout
@@ -151,7 +155,7 @@ def token_similarity(left, right):
 
 def has_sri_lanka_context(text):
     return bool(re.search(
-        r'(ශ්‍රී\s*ලංකා|ශ්‍රීලංකා|ලංකාව|මෙරට|දිවයින|කොළඹ|රුපියල්|ලංකා\s*කණ්ඩායම|අපේ\s*රට)',
+        r'(ශ්‍රී\s*ලංකා|ශ්‍රීලංකා|ලංකාව|මෙරට|දිවයින|කොළඹ|රුපියල්|ලංකා\s*කණ්ඩායම|අපේ\s*රට|නැගී\s*එන\s*තරු|සිංහයින්)',
         str(text or ''),
         re.I,
     ))
@@ -160,7 +164,8 @@ def is_foreign_only(text):
     value = str(text or '')
     foreign_marker = bool(re.search(
         r'(විදෙස්\s*මාධ්‍ය|විදේශීය|ඉන්දියාව|ඉන්දියාවේ|පාකිස්තානය|පාකිස්තාන|'
-        r'ඇමරිකාව|ඇමරිකාවේ|රුසියාව|රුසියාවේ|යුක්රේන|ඊශ්‍රායල|ගාසා|චීනය|'
+        r'ඇමරිකාව|ඇමරිකාවේ|අමෙරිකාව|අමෙරිකාවේ|කැලිෆෝනියා|හොන්ඩුරාස්|'
+        r'රුසියාව|රුසියාවේ|යුක්රේන|ඊශ්‍රායල|ගාසා|චීනය|ස්පාඤ්ඤ|මැදපෙරදිග|හෝමූස්|'
         r'බ්‍රිතාන්‍ය|ප්‍රංශය|ජපානය|කොරියාව|ඔස්ට්‍රේලියාව|යුරෝපය|අප්‍රිකාව|'
         r'ලොව|ලෝකයේ|ගෝලීය)',
         value,
@@ -243,16 +248,22 @@ def is_sports_news(title, text):
         combined
     ))
 
-def is_emergency_news(text):
+def is_emergency_news(text, title=""):
     low = text.lower()
     if is_foreign_only(low):
+        return False
+    # Do not trigger emergency alerts on completed repairs, ceremonial reopenings, or Interpol criminal red notices
+    title_str = str(title or text).lower()
+    if re.search(r'(ජනතා\s*අයිතියට|විවෘත\s*කෙරේ|ප්‍රතිසංස්කරණය|සහනාධාර\s*බෙදා)', title_str):
+        return False
+    if re.search(r'(අපරාධකරු|ජාත්‍යන්තර\s*රතු\s*නිවේදන|ඉන්ටර්පෝල්|\binterpol\b)', low):
         return False
     return bool(re.search(
         r'(රතු\s*නිවේදන|සුනාමි|භූ\s*චලන|භූ\s*කම්පන|ගංවතුර\s*(?:අවදානම්|අනතුරු\s*ඇඟවීම)|'
         r'නාය.{0,24}(?:අවදානම්|අනතුරු\s*ඇඟවීම|පූර්ව\s*අනතුරු)|සුළි\s*කුණාටු|තද\s*සුළං\s*අවදානම්|'
         r'අකුණු\s*(?:අනතුරු|අනතුරු\s*ඇඟවීම්)|ප්‍රබල\s*අකුණු|'
         r'වාන්\s*දොරටු|ජලාශ.*වාන්|අධික\s*වැසි\s*අවදානම්|ඉවත්\s*වන්නැයි\s*දැනුම්|හදිසි\s*තත්ත්ව|ඇඳිරි\s*නීතිය)',
-        low
+        title_str if title else low
     ))
 
 def is_citizen_price_or_impact(text):
@@ -263,8 +274,17 @@ def is_citizen_price_or_impact(text):
         r'දේශීය\s*ආදායම්|ආදායම්\s*බදු|උද්ධමනය|මහ\s*බැංකු\s*(?:තීරණ|පොලී|වාර්තා)|පොලී\s*අනුපාත|'
         r'ඩොලරයේ\s*(?:මිල|අගය)|විදුලි\s*(?:ගාස්තු|බිල|කප්පාදු|සංශෝධන|යෝජනා)|ජල\s*(?:ගාස්තු|බිල|කප්පාදු|සංශෝධන)|'
         r'මහජන\s*උපයෝගිතා|PUCSL\b|ගාස්තු\s*(?:සංශෝධන|යෝජනා)|මිල\s*(?:සංශෝධන|යෝජනා)|'
-        r'බස්\s*(?:ගාස්තු|වර්ජන)|දුම්රිය\s*(?:ගාස්තු|වර්ජන|ධාවනය\s*නැවතේ|ප්‍රමාද)|'
+        r'බස්\s*(?:ගාස්තු|වර්ජන)|දුම්රිය\s*(?:ගාස්තු|වර්ජන|ධාවනය\s*නැවතේ|ප්‍රමාද|පීලි\s*පනියි)|'
         r'පාසල්\s*(?:නිවාඩු|වසා\s*දැමේ)|විභාග\s*(?:ප්‍රතිඵල|කාලසටහන)|විදේශ\s*ගමන්\s*බලපත්‍ර)',
+        str(text or ''),
+        re.I
+    ))
+
+def is_public_disruption_or_strike(text):
+    return bool(re.search(
+        r'(වැඩ\s*වර්ජන|වැඩවර්ජන|අද\s*වර්ජනයක|හෙට\s*වර්ජනයක|වර්ජනයට\s*එක්වෙයි|වර්ජන\s*(?:ක්‍රියාමාර්ග|තීරණය|ආරම්භ|ඇරඹේ)|'
+        r'ලෙඩ\s*නිවාඩු|ලෙඩවෙයි|අසනීප\s*නිවාඩු|වෘත්තීය\s*(?:සමිති\s*රැසක්|සමිති\s*ක්‍රියාමාර්ග)|'
+        r'සේවා\s*(?:අඩපණ|නවතී|ඇනහිටී)|දුම්රිය.*පීලි\s*පනියි|පීලි\s*පැනීම)',
         str(text or ''),
         re.I
     ))
@@ -285,12 +305,19 @@ def is_space_or_science_news(text):
         re.I
     ))
 
-def is_severe_accident_or_fatal(text):
+def is_severe_accident_or_fatal(text, title=""):
+    value = str(text or '')
+    title_str = str(title or '')
+    # Exclude funeral/obituary follow-up articles so they don't trigger breaking accident alerts
+    if re.search(r'(අවසන්\s*කටයුතු|අවසන්\s*ගමන්|ආදාහන|භූමදාන|නිසල\s*දේහය)', value, re.I):
+        return False
+    if is_foreign_only(value):
+        return False
     return bool(re.search(
         r'(මාරක\s*(?:රිය|දුම්රිය)\s*අනතුර|ගැටී.*(?:මරුට|ජීවිතක්ෂයට)|අනතුරකින්.*(?:මරුට|ජීවිතක්ෂයට)|'
         r'පුද්ගලයින්.*(?:මරුට|ජීවිතක්ෂයට)|ළමයෙකු\s*මරුට|මහා\s*ගින්න|ගින්නක්\s*හටගනී|'
         r'ප්‍රධාන\s*මාර්ගය\s*වැසේ|ගමනාගමනය\s*ඇනහිටී)',
-        str(text or ''),
+        title_str or value,
         re.I
     ))
 
@@ -328,12 +355,12 @@ def calculate_importance(article):
         reasons.append("ceremonial_fluff")
 
     # 3. Life Safety, Catastrophic Emergencies & Severe Warnings (+65)
-    if is_emergency_news(text):
+    if is_emergency_news(text, title):
         score += 65
         reasons.append("life_safety")
 
     # 4. Severe Road Accidents & Fatal Disasters (+55)
-    if is_severe_accident_or_fatal(text):
+    if is_severe_accident_or_fatal(text, title):
         score += 55
         reasons.append("fatal_or_severe_accident")
 
@@ -343,6 +370,13 @@ def calculate_importance(article):
         if re.search(r'(මිල\s*(?:ඉහළ|පහළ|වැඩි|අඩු|සංශෝධනය)|බදු\s*(?:පැනවේ|වැඩි|අඩු|සංශෝධනය)|ගාස්තු\s*(?:සංශෝධන|යෝජනා)|අනිවාර්යයි|අවසාන\s*දිනය|සහන)', text, re.I):
             score += 15
         reasons.append("citizen_price_impact")
+
+    # 5b. Public Service Strikes, Sick Leave & Transport Disruptions (+40 to +55)
+    if is_public_disruption_or_strike(text):
+        score += 40
+        if re.search(r'(සියලු\s*සේවකයින්|සමස්ත|රැසක්|අද\s*වර්ජනයක|හෙට\s*ලෙඩවෙයි|පීලි\s*පනියි)', text, re.I):
+            score += 15
+        reasons.append("public_disruption_or_strike")
 
     # 6. Major Global Cyber Attacks & Major Intel Leaks (+55, High Priority)
     if is_major_cyber_attack(text):
@@ -392,7 +426,10 @@ def calculate_importance(article):
         r'(අවසන්\s*මහා\s*තරග|අවසන්\s*මහ\s*ගැටුම|තුන්කොන්\s*සටන|අද\s*(පැවැත්වෙන|ක්‍රියාත්මක)\s*තරගය|'
         r'ශ්‍රී\s*ලංකා\s*-\s*පාකිස්තාන|ශ්‍රී\s*ලංකා\s*-\s*ඉන්දියා|ශ්‍රී\s*ලංකා\s*-\s*ඕස්ට්‍රේලියා|'
         r'ලෝක\s*කුසලාන|ශූරතාව|ඔලිම්පික්|පදක්කම|තරගාවලිය\s*ජය|විශිෂ්ට\s*ජයක්|'
-        r'ශ්‍රී\s*ලංකාව\s*ජය|ශ්‍රී\s*ලංකා\s*කණ්ඩායම\s*ජය)',
+        r'ශ්‍රී\s*ලංකාව\s*ජය|ශ්‍රී\s*ලංකා\s*කණ්ඩායම\s*ජය|'
+        r'ශ්‍රී\s*ලංකා\s*(?:[\'"‘’]?A[\'"‘’]?|ඒ)\s*කණ්ඩායම.*(?:ජය|කිරුළ|ශූරතාව|අවසන්)|'
+        r'නැගී\s*එන\s*තරු.*(?:ජය|කිරුළ|දිනූ|ශූරතාව|අවසන්)|'
+        r'(?:කිරුළ|ශූරතාව|කුසලානය)\s*(?:දිනූ|දිනාගනී|හිමිකරගනී)|සිංහයින්ට\s*(?:ජය|විශිෂ්ට\s*ජයක්|සුබ\s*පැතුම්))',
         text,
         re.I
     ))
@@ -414,7 +451,7 @@ def calculate_importance(article):
 
     score = max(0, min(100, score))
     tier = "feed_only"
-    if is_emergency_news(text):
+    if is_emergency_news(text, title):
         tier = "emergency"
     elif score >= HERA_CONFIG["urgent_threshold"] or "breaking_news" in reasons:
         tier = "urgent"
@@ -765,13 +802,18 @@ def fetch_adaderana_news():
         except Exception as e:
             print(f"Ada Derana RSS notice: {e}")
 
-    # Fallback to scraping hot-news HTML page if RSS returned no articles
+    # Fallback to scraping homepage & hot-news HTML pages if RSS returned < 5 articles
     if len(articles) < 5:
-        try:
-            hot_html = http_get("https://sinhala.adaderana.lk/sinhala-hot-news.php", timeout=15)
-            if not hot_html:
-                hot_html = http_get("http://sinhala.adaderana.lk/sinhala-hot-news.php", timeout=15)
-            if hot_html:
+        fallback_urls = [
+            "https://sinhala.adaderana.lk/",
+            "https://sinhala.adaderana.lk/sinhala-hot-news.php",
+            "http://sinhala.adaderana.lk/sinhala-hot-news.php",
+        ]
+        for fallback_url in fallback_urls:
+            try:
+                hot_html = http_get(fallback_url, timeout=15)
+                if not hot_html:
+                    continue
                 soup = BeautifulSoup(hot_html, 'html.parser')
                 for a in soup.find_all('a', href=True):
                     href = a.get('href', '')
@@ -781,15 +823,16 @@ def fetch_adaderana_news():
                     p_id = f"ad_{m.group(1)}"
                     if p_id in seen:
                         continue
-                    seen.add(p_id)
-                    title = clean_text(a.get_text(strip=True))
-                    if len(title) < 6:
+                    title = clean_text(a.get_text(" ", strip=True))
+                    if len(title) < 10:
                         continue
+                    seen.add(p_id)
                     full_link = href if href.startswith('http') else f"https://sinhala.adaderana.lk/{href.lstrip('/')}"
+                    cat_name = "ක්‍රීඩා පුවත්" if is_sports_news(title, title) else "දේශීය පුවත්"
                     articles.append({
                         "id": p_id,
                         "title": title,
-                        "category": "දේශීය පුවත්",
+                        "category": cat_name,
                         "summary": title,
                         "content": title,
                         "image_url": "",
@@ -801,8 +844,10 @@ def fetch_adaderana_news():
                         "time_verified": False,
                         "is_top_story": False
                     })
-        except Exception as e:
-            print(f"Ada Derana hot news HTML fallback notice: {e}")
+                if len(articles) >= 10:
+                    break
+            except Exception as e:
+                print(f"Ada Derana HTML fallback notice ({fallback_url}): {e}")
 
     print(f"Loaded {len(articles)} articles from Ada Derana.")
     return articles
