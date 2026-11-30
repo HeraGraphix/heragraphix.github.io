@@ -1,5 +1,24 @@
 [
   {
+    "id": "newsfirst_ප්‍රදේශ-කිහිපයක-රිය",
+    "title": "ප්‍රදේශ කිහිපයක රිය අනතුරුවලින් පස් දෙනෙකු මරුට",
+    "category": "දේශීය පුවත්",
+    "summary": "ප්‍රදේශ කිහිපයක රිය අනතුරුවලින් පුද්ගලයින් පස් දෙනෙකු මියගොස් තිබේ.පොලීසිය පැවසුවේ, පැල්වත්ත පස්සර මාර්ගයේ ධාවනය වූ යතුරුපැදියක් කැ",
+    "content": "ප්‍රදේශ කිහිපයක රිය අනතුරුවලින් පුද්ගලයින් පස් දෙනෙකු මියගොස් තිබේ.පොලීසිය පැවසුවේ, පැල්වත්ත පස්සර මාර්ගයේ ධාවනය වූ යතුරුපැදියක් කැ",
+    "image_url": "https://cdn.newsfirst.lk/sinhala-uploads/2026/11/accident-606944-627234_850x460-628916_850x460.jpg",
+    "published_at": "2026-11-30 16:17:00",
+    "published_at_ms": 1796035620000,
+    "fetched_at_ms": 1796037342226,
+    "source_name": "News 1st",
+    "source_url": "https://sinhala.newsfirst.lk/2026/11/30/%e0%b6%b4%e0%b7%8a%e2%80%8d%e0%b6%bb%e0%b6%af%e0%b7%9a%e0%b7%81-%e0%b6%9a%e0%b7%92%e0%b7%84%e0%b7%92%e0%b6%b4%e0%b6%ba%e0%b6%9a-%e0%b6%bb%e0%b7%92%e0%b6%ba",
+    "time_verified": true,
+    "is_top_story": false,
+    "importance_score": 30,
+    "importance_tier": "feed_only",
+    "importance_reasons": [],
+    "first_seen_ms": 1796037342226
+  },
+  {
     "id": "ad_255435",
     "title": "වැඩිමිලට හිස් ගෑස් සිලින්ඩරයක් අලෙවි කළ වෙළෙන්දෙකුට වැඩ වරදින ලකුණු",
     "category": "ක්‍රීඩා පුවත්",
@@ -228,6 +247,48 @@
     "first_seen_ms": 1796021145621
   },
   {
+    "id": "newsfirst_පාසල්-කටයුතු-සහ-වාර",
+    "title": "පාසල් කටයුතු සහ වාර විභාග නියමිත පරිදි - අගමැති",
+    "category": "දේශීය පුවත්",
+    "summary": "පාසල් වාර අවසාන විභාග කාලසටහනේ කිසිදු වෙනසක් සිදුකර නොමැති බව අග්‍රාමාත්‍ය හරිනි අමරසුරිය පවසයි.අග්‍රාමාත්‍යවරිය පැවසුවේ එබැවින්,",
+    "content": "2026 වර්ෂයට අදාළ බස්නාහිර පළාතේ තෙවන වාර විභාගය හෙට (30) සහ අනිද්දා (01) යන දෙදින තුළ නියමිත පරිදි පැවැත්වීමට සියලු කටයුතු සූදානම් කර ඇති බව බස්නාහිර පළාත් අධ්‍යාපන අධ්‍යක්ෂ දර්ශනී ඉද්දමල්ගොඩ මහත්මිය පවසයි",
+    "image_url": "https://cdn.newsfirst.lk/sinhala-uploads/2026/11/harini%20%20pm-609621-627186_850x460-628910_850x460.jpg",
+    "published_at": "2026-11-30 11:32:00",
+    "published_at_ms": 1796018520000,
+    "fetched_at_ms": 1796037342241,
+    "source_name": "News 1st",
+    "source_url": "https://sinhala.newsfirst.lk/2026/11/30/%e0%b6%b4%e0%b7%8f%e0%b7%83%e0%b6%bd%e0%b7%8a-%e0%b6%9a%e0%b6%a7%e0%b6%ba%e0%b7%94%e0%b6%ad%e0%b7%94-%e0%b7%83%e0%b7%84-%e0%b7%80%e0%b7%8f%e0%b6%bb",
+    "time_verified": true,
+    "is_top_story": false,
+    "importance_score": 85,
+    "importance_tier": "urgent",
+    "importance_reasons": [
+      "citizen_price_impact"
+    ],
+    "first_seen_ms": 1796037342241
+  },
+  {
+    "id": "newsfirst_රාගමදී-පීලි-පැන්න-ඉන",
+    "title": "රාගමදී පීලි පැන්න ඉන්ධන ප්‍රවාහන දුම්රිය",
+    "category": "දේශීය පුවත්",
+    "summary": "රාගමදී ඉන්ධන ප්‍රවාහන දුම්රියක් පීලී පැනීමෙන් දුම්රිය ප්‍රමාදයක් හටගෙන තිබේ.දුම්රිය පාලක මැදිරිය පැවසුවේ ඉන්ධන ප්‍රවාහනය කළ දුම්ර",
+    "content": "රාගමදී ඉන්ධන ප්‍රවාහන දුම්රියක් පීලී පැනීමෙන් දුම්රිය ප්‍රමාදයක් හටගෙන තිබේ.දුම්රිය පාලක මැදිරිය පැවසුවේ ඉන්ධන ප්‍රවාහනය කළ දුම්ර",
+    "image_url": "https://cdn.newsfirst.lk/sinhala-uploads/2026/11/New%20Project%20(1)%20(1)-628904_850x460.jpg",
+    "published_at": "2026-11-30 11:28:00",
+    "published_at_ms": 1796018280000,
+    "fetched_at_ms": 1796037342241,
+    "source_name": "News 1st",
+    "source_url": "https://sinhala.newsfirst.lk/2026/11/30/%e0%b6%bb%e0%b7%8f%e0%b6%9c%e0%b6%b8%e0%b6%af%e0%b7%93-%e0%b6%b4%e0%b7%93%e0%b6%bd%e0%b7%92-%e0%b6%b4%e0%b7%90%e0%b6%b1%e0%b7%8a%e0%b6%b1-%e0%b6%89%e0%b6%b1",
+    "time_verified": true,
+    "is_top_story": false,
+    "importance_score": 85,
+    "importance_tier": "urgent",
+    "importance_reasons": [
+      "citizen_price_impact"
+    ],
+    "first_seen_ms": 1796037342241
+  },
+  {
     "id": "ad_255420",
     "title": "රාජ්‍ය ආයතනවල කටයුතු අද සාමාන්‍ය පරිදි",
     "category": "දේශීය පුවත්",
@@ -247,6 +308,27 @@
       "public_disruption_or_strike"
     ],
     "first_seen_ms": 1796021145621
+  },
+  {
+    "id": "newsfirst_ශ්‍රී-ලංකා-a-කණ්ඩායම",
+    "title": "වසර 8කට පසු ලැබුණු සුපිරි ජය",
+    "category": "දේශීය පුවත්",
+    "summary": "පවන් රත්නායකගේ නායකත්වයෙන් යුත් ශ්‍රී ලංකා ඒ කණ්ඩායම, වසර 8කට පසු නැගී එන තරු අතර ආසියානු ක්‍රිකට් කුසලානය දිනාගත්තේ ය.ඒ ඊයේ (29)",
+    "content": "පවන් රත්නායකගේ නායකත්වයෙන් යුත් ශ්‍රී ලංකා ඒ කණ්ඩායම, වසර 8කට පසු නැගී එන තරු අතර ආසියානු ක්‍රිකට් කුසලානය දිනාගත්තේ ය.ඒ ඊයේ (29)",
+    "image_url": "https://cdn.newsfirst.lk/sinhala-uploads/2026/11/New%20Project%20(1)-628898_850x460.jpg",
+    "published_at": "2026-11-30 11:21:00",
+    "published_at_ms": 1796017860000,
+    "fetched_at_ms": 1796037342241,
+    "source_name": "News 1st",
+    "source_url": "https://sinhala.newsfirst.lk/2026/11/30/%e0%b7%81%e0%b7%8a%e2%80%8d%e0%b6%bb%e0%b7%93-%e0%b6%bd%e0%b6%82%e0%b6%9a%e0%b7%8f-a-%e0%b6%9a%e0%b6%ab%e0%b7%8a%e0%b6%a9%e0%b7%8f%e0%b6%ba%e0%b6%b8",
+    "time_verified": true,
+    "is_top_story": false,
+    "importance_score": 45,
+    "importance_tier": "feed_only",
+    "importance_reasons": [
+      "sports_news"
+    ],
+    "first_seen_ms": 1796037342241
   },
   {
     "id": "ad_255419",
@@ -371,27 +453,6 @@
       "weather_alert"
     ],
     "first_seen_ms": 1796005850010
-  },
-  {
-    "id": "ad_255409",
-    "title": "ඉන්ධන ප්‍රවාහන දුම්රියක් රාගමදී පීලි පනියි",
-    "category": "දේශීය පුවත්",
-    "summary": "කොළොන්නාව සිට කටුනායක බලා ධාවනය වූ ඉන්ධන ප්‍රවාහන දුම්රියක් රාගම දුම්රිය ස්ථානය ආසන්නයේදී පීලි පැනීමකට ලක්ව තිබේ",
-    "content": "කොළොන්නාව සිට කටුනායක බලා ධාවනය වූ ඉන්ධන ප්‍රවාහන දුම්රියක් රාගම දුම්රිය ස්ථානය ආසන්නයේදී පීලි පැනීමකට ලක්ව තිබේ",
-    "image_url": "https://media.adaderanasinhala.lk/articles/255409/MediaFile_20261130_005828_108.jpg",
-    "published_at": "2026-11-30 06:28:28",
-    "published_at_ms": 1796000308030,
-    "fetched_at_ms": 1796005850010,
-    "source_name": "අද දෙරණ",
-    "source_url": "https://sinhala.adaderana.lk/news/255409",
-    "time_verified": true,
-    "is_top_story": false,
-    "importance_score": 85,
-    "importance_tier": "urgent",
-    "importance_reasons": [
-      "public_disruption_or_strike"
-    ],
-    "first_seen_ms": 1796002261715
   },
   {
     "id": "ad_255408",
@@ -592,17 +653,17 @@
     "first_seen_ms": 1795960853098
   },
   {
-    "id": "ad_255394",
-    "title": "නිවසක අලුත්වැඩියාවක් අතරතුර විදුලි රැහැනක සවලක් ගැටී පුද්ගලයින් දෙදෙනෙකු ජීවිතක්ෂයට",
+    "id": "newsfirst_මඩකලපුවේදී-අධි-බලැති",
+    "title": "අධි බලැති විදුලි රැහැනක ගැටී පුද්ගලයින් 02ක් මරුට",
     "category": "දේශීය පුවත්",
-    "summary": "මඩකලපුව මූලස්ථාන පොලිස් බලප්‍රදේශයට අයත් කරුවප්පංකේණි ප්‍රදේශයේ නිවසක අලුත්වැඩියා කටයුත්තක නිරතව සිටි තරුණයන් දෙදෙනෙකු විදුලිසැර වැදීමෙන් අද(29) පස්වරුවේ එම ස්ථානයේදීම මියගොස් තිබේ",
+    "summary": "මඩකලපුව කරුවප්පන්කේනි ප්‍රදේශයේදී විදුලි සැර වැදීමෙන් පුද්ගලයින් දෙදෙනෙකු මියගොස් තිබේ.පොලීසිය පැවසුවේ අද(29) පස්වරුවේ නිවසක ඉහළ මහ",
     "content": "මඩකලපුව මූලස්ථාන පොලිස් බලප්‍රදේශයට අයත් කරුවප්පංකේණි ප්‍රදේශයේ නිවසක අලුත්වැඩියා කටයුත්තක නිරතව සිටි තරුණයන් දෙදෙනෙකු විදුලිසැර වැදීමෙන් අද(29) පස්වරුවේ එම ස්ථානයේදීම මියගොස් තිබේ",
-    "image_url": "https://media.adaderanasinhala.lk/articles/255394/MediaFile_20261129_120548_249.jpg",
-    "published_at": "2026-11-29 17:34:56",
-    "published_at_ms": 1795953896829,
-    "fetched_at_ms": 1795954542079,
-    "source_name": "අද දෙරණ",
-    "source_url": "https://sinhala.adaderana.lk/news/255394",
+    "image_url": "https://cdn.newsfirst.lk/sinhala-uploads/2026/11/063c40ce-b09c9875-dead-body[1]-494992-495077[1]-496136-628892_850x460.jpg",
+    "published_at": "2026-11-29 17:53:00",
+    "published_at_ms": 1795954980000,
+    "fetched_at_ms": 1796037342241,
+    "source_name": "News 1st",
+    "source_url": "https://sinhala.newsfirst.lk/2026/11/29/%e0%b6%b8%e0%b6%a9%e0%b6%9a%e0%b6%bd%e0%b6%b4%e0%b7%94%e0%b7%80%e0%b7%9a%e0%b6%af%e0%b7%93-%e0%b6%85%e0%b6%b0%e0%b7%92-%e0%b6%b6%e0%b6%bd%e0%b7%90%e0%b6%ad%e0%b7%92",
     "time_verified": true,
     "is_top_story": false,
     "importance_score": 85,
@@ -610,7 +671,7 @@
     "importance_reasons": [
       "fatal_or_severe_accident"
     ],
-    "first_seen_ms": 1795954542079
+    "first_seen_ms": 1796037342241
   },
   {
     "id": "ad_255393",
@@ -769,6 +830,27 @@
     "first_seen_ms": 1795944649328
   },
   {
+    "id": "newsfirst_ආදායම්-බදු-වාර්තා-ගො",
+    "title": "ආදායම් බදුවාර්තා ගොනුකිරීමට දී තිබූ කාලය දීර්ඝකෙර",
+    "category": "දේශීය පුවත්",
+    "summary": "2025 / 2026 තක්සේරු වර්ෂය සඳහා ආදායම් බදු වාර්තා ගොනු කිරීමට දී තිබූ කාලය, දෙසැම්බර් 14 වැනිදා දක්වා දීර්ඝ කර තිබේ.ඒ සඳහා දී තිබූ",
+    "content": "2025 / 2026 තක්සේරු වර්ෂය සඳහා ආදායම් බදු වාර්තා ගොනු කිරීමට දී තිබූ කාලය, දෙසැම්බර් 14 වැනිදා දක්වා දීර්ඝ කර තිබේ.ඒ සඳහා දී තිබූ",
+    "image_url": "https://cdn.newsfirst.lk/sinhala-uploads/2026/11/fee08d12-ird-586860-628886_650x250.jpg",
+    "published_at": "2026-11-29 13:40:00",
+    "published_at_ms": 1795939800000,
+    "fetched_at_ms": 1796037342241,
+    "source_name": "News 1st",
+    "source_url": "https://sinhala.newsfirst.lk/2026/11/29/%e0%b6%86%e0%b6%af%e0%b7%8f%e0%b6%ba%e0%b6%b8%e0%b7%8a-%e0%b6%b6%e0%b6%af%e0%b7%94-%e0%b7%80%e0%b7%8f%e0%b6%bb%e0%b7%8a%e0%b6%ad%e0%b7%8f-%e0%b6%9c%e0%b7%9c",
+    "time_verified": true,
+    "is_top_story": false,
+    "importance_score": 85,
+    "importance_tier": "urgent",
+    "importance_reasons": [
+      "citizen_price_impact"
+    ],
+    "first_seen_ms": 1796037342241
+  },
+  {
     "id": "ad_255378",
     "title": "පොලිස් නිල සුනඛ අංශයට 40ක් නෙදර්ලන්තයෙන්",
     "category": "දේශීය පුවත්",
@@ -780,25 +862,6 @@
     "fetched_at_ms": 1795944649328,
     "source_name": "අද දෙරණ",
     "source_url": "https://sinhala.adaderana.lk/news/255378",
-    "time_verified": true,
-    "is_top_story": false,
-    "importance_score": 30,
-    "importance_tier": "feed_only",
-    "importance_reasons": [],
-    "first_seen_ms": 1795940144382
-  },
-  {
-    "id": "ad_255377",
-    "title": "බස්නාහිර පළාතේ තෙවන වාර විභාගය හෙට සහ අනිද්දා නියමිත පරිදි",
-    "category": "දේශීය පුවත්",
-    "summary": "2026 වර්ෂයට අදාළ බස්නාහිර පළාතේ තෙවන වාර විභාගය හෙට (30) සහ අනිද්දා (01) යන දෙදින තුළ නියමිත පරිදි පැවැත්වීමට සියලු කටයුතු සූදානම් කර ඇති බව බස්නාහිර පළාත් අධ්‍යාපන අධ්‍යක්ෂ දර්ශනී ඉද්දමල්ගොඩ මහත්මිය පවසයි",
-    "content": "2026 වර්ෂයට අදාළ බස්නාහිර පළාතේ තෙවන වාර විභාගය හෙට (30) සහ අනිද්දා (01) යන දෙදින තුළ නියමිත පරිදි පැවැත්වීමට සියලු කටයුතු සූදානම් කර ඇති බව බස්නාහිර පළාත් අධ්‍යාපන අධ්‍යක්ෂ දර්ශනී ඉද්දමල්ගොඩ මහත්මිය පවසයි",
-    "image_url": "https://media.adaderanasinhala.lk/articles/255377/MediaFile_20261129_075909_481.jpg",
-    "published_at": "2026-11-29 13:29:09",
-    "published_at_ms": 1795939149342,
-    "fetched_at_ms": 1795944649328,
-    "source_name": "අද දෙරණ",
-    "source_url": "https://sinhala.adaderana.lk/news/255377",
     "time_verified": true,
     "is_top_story": false,
     "importance_score": 30,
@@ -944,6 +1007,27 @@
     "first_seen_ms": 1795937443225
   },
   {
+    "id": "newsfirst_හෙට-පැවැත්වීමට-නියමි",
+    "title": "හෙට වැඩවර්ජනය සඳහා සහභාගී වන්නේ නෑ",
+    "category": "දේශීය පුවත්",
+    "summary": "වැටුප්, දීමනා ඇතුළු ඉල්ලීම් කිහිපයක් මුල් කරගනිමින්, හෙට පැවැත්වීමට නියමිත වැඩවර්ජනය සදහා සහභාගී නොවන බව, වෘත්තීය සමිති රැසක් ප්‍",
+    "content": "වැටුප්, දීමනා ඇතුළු ඉල්ලීම් කිහිපයක් මුල් කරගනිමින්, හෙට පැවැත්වීමට නියමිත වැඩවර්ජනය සදහා සහභාගී නොවන බව, වෘත්තීය සමිති රැසක් ප්‍",
+    "image_url": "https://cdn.newsfirst.lk/sinhala-uploads/2026/11/9868c24a-0d661613-strike_edited-611940_850x460-628880_650x250.jpg",
+    "published_at": "2026-11-29 10:54:00",
+    "published_at_ms": 1795929840000,
+    "fetched_at_ms": 1796037342242,
+    "source_name": "News 1st",
+    "source_url": "https://sinhala.newsfirst.lk/2026/11/29/%e0%b7%84%e0%b7%99%e0%b6%a7-%e0%b6%b4%e0%b7%90%e0%b7%80%e0%b7%90%e0%b6%ad%e0%b7%8a%e0%b7%80%e0%b7%93%e0%b6%b8%e0%b6%a7-%e0%b6%b1%e0%b7%92%e0%b6%ba%e0%b6%b8%e0%b7%92",
+    "time_verified": true,
+    "is_top_story": false,
+    "importance_score": 85,
+    "importance_tier": "urgent",
+    "importance_reasons": [
+      "public_disruption_or_strike"
+    ],
+    "first_seen_ms": 1796037342242
+  },
+  {
     "id": "ad_255362",
     "title": "හම්බන්තොට වරාය හරහා හුවමාරු වූ සමස්ත වාහන සංඛ්‍යාව මිලියන 5 ඉක්මවයි",
     "category": "දේශීය පුවත්",
@@ -1069,10 +1153,10 @@
     "category": "දේශීය පුවත්",
     "summary": "කොල්ලුපිටිය, ඇල්ෆ්‍රඩ්හවුස් ඇවනිව්හි මාර්ගයේ දමාගොස් තිබූ මළ සිරුරක් සොයා ගැනීමේ සිද්ධිය සම්බන්ධයෙන් සැකකරුවන් දෙදෙනෙකු අත්අඩංගුව",
     "content": "කොල්ලුපිටිය, ඇල්ෆ්‍රඩ්හවුස් ඇවනිව්හි මාර්ගයේ දමාගොස් තිබූ මළ සිරුරක් සොයා ගැනීමේ සිද්ධිය සම්බන්ධයෙන් සැකකරුවන් දෙදෙනෙකු අත්අඩංගුව",
-    "image_url": "https://cdn.newsfirst.lk/sinhala-uploads/2026/11/New%20Project%20(3)%20(1)-628862_850x460.jpg",
+    "image_url": "https://cdn.newsfirst.lk/sinhala-uploads/2026/11/New%20Project%20(3)%20(1)-628862_650x250.jpg",
     "published_at": "2026-11-28 23:26:00",
     "published_at_ms": 1795888560000,
-    "fetched_at_ms": 1796036441574,
+    "fetched_at_ms": 1796037342242,
     "source_name": "News 1st",
     "source_url": "https://sinhala.newsfirst.lk/2026/11/28/%e0%b6%9a%e0%b7%9c%e0%b6%bd%e0%b7%8a%e0%b6%bd%e0%b7%94%e0%b6%b4%e0%b7%92%e0%b6%a7%e0%b7%92%e0%b6%ba%e0%b7%9a-%e0%b6%b4%e0%b7%8f%e0%b6%bb%e0%b7%9a-%e0%b6%af%e0%b6%b8",
     "time_verified": true,
@@ -1103,21 +1187,23 @@
   },
   {
     "id": "newsfirst_තල්අරඹ-වෙරළ-තීරයේ-මත",
-    "title": "තල්අරඹ වෙරළ තීරයේ මත්ද්‍රව්‍ය වැටලීම COLOMBO (News 1st) – මිරිස්ස, තල්අරඹ වෙරළ තීරයේදී මත්ද්",
+    "title": "තල්අරඹ වෙරළ තීරයේ මත්ද්‍රව්‍ය වැටලීම COLOMBO (News 1st) – මිරිස්ස, තල්අරඹ වෙරළ තීරයේදී මත්ද්‍රව්‍ය සමග සැකකාරියන් දෙදෙනෙකු අත්අඩංගුවට ගෙන තිබේ.ඒ, නාවික හමුදාව, වෙරළාරක්ෂක දෙපාර්තමේන්තුව සහ පොලිස් විශේෂ කාර්ය බලකාය කළ ඒකාබද්ධ මෙහෙයුමකදීයී.ලද තොරතුරකට අනුව කළ වැටලීමේදී මත්ද්‍රව්‍ය අඩංගු මලු 16 කට ආසන්න සංඛ්‍යාවක්, කුඩා බෝට්ටුවක් සහ වාහන",
     "category": "දේශීය පුවත්",
-    "summary": "තල්අරඹ වෙරළ තීරයේ මත්ද්‍රව්‍ය වැටලීම COLOMBO (News 1st) – මිරිස්ස, තල්අරඹ වෙරළ තීරයේදී මත්ද්",
-    "content": "තල්අරඹ වෙරළ තීරයේ මත්ද්‍රව්‍ය වැටලීම COLOMBO (News 1st) – මිරිස්ස, තල්අරඹ වෙරළ තීරයේදී මත්ද්",
-    "image_url": "https://cdn.newsfirst.lk/sinhala-uploads/2026/11/New%20Project%20(1)-628856_850x460.jpg",
+    "summary": "තල්අරඹ වෙරළ තීරයේ මත්ද්‍රව්‍ය වැටලීම COLOMBO (News 1st) – මිරිස්ස, තල්අරඹ වෙරළ තීරයේදී මත්ද්‍රව්‍ය සමග සැකකාරියන් දෙදෙනෙකු අත්අඩංගුවට ගෙන තිබේ.ඒ, නාවික හමුදාව, වෙරළාරක්ෂක දෙපාර්තමේන්තුව සහ පොලිස් විශේෂ කාර්ය බලකාය කළ ඒකාබද්ධ මෙහෙයුමකදීයී.ලද තොරතුරකට අනුව කළ වැටලීමේදී මත්ද්‍රව්‍ය අඩංගු මලු 16 කට ආසන්න සංඛ්‍යාවක්, කුඩා බෝට්ටුවක් සහ වාහන",
+    "content": "තල්අරඹ වෙරළ තීරයේ මත්ද්‍රව්‍ය වැටලීම COLOMBO (News 1st) – මිරිස්ස, තල්අරඹ වෙරළ තීරයේදී මත්ද්‍රව්‍ය සමග සැකකාරියන් දෙදෙනෙකු අත්අඩංගුවට ගෙන තිබේ.ඒ, නාවික හමුදාව, වෙරළාරක්ෂක දෙපාර්තමේන්තුව සහ පොලිස් විශේෂ කාර්ය බලකාය කළ ඒකාබද්ධ මෙහෙයුමකදීයී.ලද තොරතුරකට අනුව කළ වැටලීමේදී මත්ද්‍රව්‍ය අඩංගු මලු 16 කට ආසන්න සංඛ්‍යාවක්, කුඩා බෝට්ටුවක් සහ වාහන",
+    "image_url": "https://cdn.newsfirst.lk/sinhala-uploads/2026/11/New%20Project%20(1)-628856_650x250.jpg",
     "published_at": "2026-11-28 22:41:00",
     "published_at_ms": 1795885860000,
-    "fetched_at_ms": 1796036441578,
+    "fetched_at_ms": 1796037350798,
     "source_name": "News 1st",
     "source_url": "https://sinhala.newsfirst.lk/2026/11/28/%e0%b6%ad%e0%b6%bd%e0%b7%8a%e0%b6%85%e0%b6%bb%e0%b6%b9-%e0%b7%80%e0%b7%99%e0%b6%bb%e0%b7%85-%e0%b6%ad%e0%b7%93%e0%b6%bb%e0%b6%ba%e0%b7%9a-%e0%b6%b8%e0%b6%ad",
     "time_verified": true,
     "is_top_story": false,
-    "importance_score": 30,
-    "importance_tier": "feed_only",
-    "importance_reasons": [],
+    "importance_score": 65,
+    "importance_tier": "high",
+    "importance_reasons": [
+      "crime_or_scam"
+    ],
     "first_seen_ms": 1795886128443
   },
   {
