@@ -173,22 +173,35 @@ def is_foreign_only(text):
     ))
     return foreign_marker and not has_sri_lanka_context(value)
 
+def has_significant_public_event(text):
+    return bool(re.search(
+        r'(අභාවප්‍රාප්ත|දිවියෙන්\s*සමුගනී|අපවත්\s*වෙයි|අවසන්\s*හුස්ම|මිය\s*යයි|ජීවිතක්ෂයට|'
+        r'රෝහල්ගත|අත්අඩංගුවට|සිරදඬුවම්|ඉල්ලා\s*අස්වෙයි|ධුරයෙන්\s*ඉවත්|වැඩ\s*තහනම්|'
+        r'ජාතික\s*සම්මාන|ලෝක\s*වාර්තාව)',
+        str(text or ''),
+        re.I,
+    ))
+
 def is_relevant_foreign_news(text):
     value = str(text or '')
     return bool(re.search(
         r'(ලොව\s*විශාලතම|ලෝකයේ\s*විශාලතම|ගෝලීය|ජාත්‍යන්තර\s*හදිසි|'
-        r'ලෝක\s*කුසලාන|ඔලිම්පික්|සුනාමි|භූමිකම්පා|වසංගත|තෙල්\s*මිල|බොරතෙල්\s*මිල|'
-        r'ජාත්‍යන්තර\s*වෙළඳපොළ|දැවැන්ත\s*සයිබර්|හැක්\s*කිරීම|යුද්ධය\s*උග්‍ර)',
+        r'ලෝක\s*කුසලාන|ඔලිම්පික්|සුනාමි|භූමිකම්පා|භූ\s*කම්පන|භූ\s*චලන|වසංගත|'
+        r'තෙල්\s*මිල|බොරතෙල්\s*මිල|ජාත්‍යන්තර\s*වෙළඳපොළ|දැවැන්ත\s*සයිබර්|හැක්\s*කිරීම|'
+        r'යුද්ධය\s*(?:උග්‍ර|ඇරඹේ|තීව්‍ර)|මිසයිල\s*ප්‍රහාර|ගුවන්\s*ප්‍රහාර|හෝමූස්)',
         value,
         re.I,
     ))
 
 def is_blocked_fluff(text):
+    value = str(text or '')
+    if has_significant_public_event(value):
+        return False
     return bool(re.search(
         r'(ලග්න\s*පලාපල|කේන්දර|ජ්‍යොතිෂ|රාහු\s*කාලය|ලොතරැයි|'
         r'වෙළඳ\s*දැන්වීම|වට්ටම්\s*දීමනා|ඕපාදූප|ගොසිප්|gossip|'
         r'නළු\s*නිළි|විවාහ\s*ගිවිස|දික්කසාද)',
-        str(text or ''),
+        value,
         re.I,
     ))
 
@@ -217,12 +230,15 @@ def is_political_statement_or_speech(text):
     ))
 
 def is_ceremonial_fluff(text):
+    value = str(text or '')
+    if re.search(r'(වාන්\s*දොරටු|ජලාශ|වැව්?)', value, re.I):
+        return False
     return bool(re.search(
         r'(ශ්‍රමදාන|පවිත්‍රතා\s*වැඩසටහන|අත්තම|සමාරම්භක\s*උත්සව|නායකත්ව\s*පුහුණු|'
         r'සම්මාන\s*ප්‍රදාන|සමරු\s*උත්සව|ශිෂ්‍යත්ව\s*ප්‍රදාන|පැළ\s*සිටුවීමේ|වෘත්තීය\s*පුහුණු|'
         r'සුව\s*සායන|රුක්\s*රෝපණ|පුස්තකාල\s*සතිය|ප්‍රදර්ශනයක්\s*පැවැත්වේ|'
         r'නව\s*ගොඩනැගිල්ලක්|විවෘත\s*කෙරේ|මුල්ගල\s*තැබේ|උත්සවයකදී|අත්සන්\s*කෙරේ)',
-        str(text or ''),
+        value,
         re.I
     ))
 
@@ -248,30 +264,51 @@ def is_sports_news(title, text):
         combined
     ))
 
-def is_emergency_news(text, title=""):
-    low = text.lower()
-    if is_foreign_only(low):
+def is_emergency_news(text, title="", summary=""):
+    low = str(text or '').lower()
+    regional_tsunami_or_quake = bool(re.search(
+        r'(සුනාමි|භූ\s*චලන|භූ\s*කම්පන|භූමිකම්පා|භූ\s*කම්පනය)',
+        low
+    )) and bool(re.search(
+        r'(ශ්‍රී\s*ලංකා|දිවයින|ඉන්දියන්\s*සාගර|බෙංගාල|සුනාමි\s*(?:අනතුරු|අවදානම්|නිවේදන))',
+        low
+    ))
+    if is_foreign_only(low) and not regional_tsunami_or_quake:
         return False
     # Do not trigger emergency alerts on completed repairs, ceremonial reopenings, or Interpol criminal red notices
-    title_str = str(title or text).lower()
-    if re.search(r'(ජනතා\s*අයිතියට|විවෘත\s*කෙරේ|ප්‍රතිසංස්කරණය|සහනාධාර\s*බෙදා)', title_str):
+    title_str = str(title or '').lower()
+    summary_str = str(summary or '').lower()
+    lead_str = f"{title_str} {summary_str}".strip() or low
+    if re.search(r'(ජනතා\s*අයිතියට|විවෘත\s*කෙරේ|ප්‍රතිසංස්කරණය|සහනාධාර\s*බෙදා)', title_str or lead_str) and not re.search(r'(වාන්\s*දොරටු|වාන්\s*දම|ජලාශ|වැව)', lead_str):
         return False
     if re.search(r'(අපරාධකරු|ජාත්‍යන්තර\s*රතු\s*නිවේදන|ඉන්ටර්පෝල්|\binterpol\b)', low):
         return False
     return bool(re.search(
-        r'(රතු\s*නිවේදන|සුනාමි|භූ\s*චලන|භූ\s*කම්පන|ගංවතුර\s*(?:අවදානම්|අනතුරු\s*ඇඟවීම)|'
-        r'නාය.{0,24}(?:අවදානම්|අනතුරු\s*ඇඟවීම|පූර්ව\s*අනතුරු)|සුළි\s*කුණාටු|තද\s*සුළං\s*අවදානම්|'
+        r'(රතු\s*නිවේදන|රතු\s*අනතුරු\s*ඇඟවීම්?|රතු\s*මට්ටමේ|'
+        r'සුනාමි|භූ\s*චලන|භූ\s*කම්පන|භූමිකම්පා|භූ\s*කම්පනය|'
+        r'ගංවතුර\s*(?:අවදානම්|අනතුරු\s*ඇඟවීම|තත්ත්ව|තර්ජන|පිටාර|ජල\s*මට්ටම|යටවෙයි)|ගංගා\s*(?:පිටාර|ජල\s*මට්ටම)|'
+        r'නාය.{0,24}(?:අවදානම්|අනතුරු\s*ඇඟවීම|පූර්ව\s*අනතුරු|තත්ත්ව)|'
+        r'හදිසි\s*ආපදා|ආපදා\s*(?:තත්ත්ව|අවදානම්|අනතුරු|කළමනාකරණ)|'
+        r'සුළි\s*කුණාටු|සුළි\s*සුළං|කුණාටු\s*(?:අවදානම්|අනතුරු|තත්ත්ව)|පීඩන\s*අවපාත|අඩු\s*පීඩන\s*කලාප|'
+        r'තද\s*සුළං\s*(?:අවදානම්|අනතුරු)|'
         r'අකුණු\s*(?:අනතුරු|අනතුරු\s*ඇඟවීම්)|ප්‍රබල\s*අකුණු|'
-        r'වාන්\s*දොරටු|ජලාශ.*වාන්|අධික\s*වැසි\s*අවදානම්|ඉවත්\s*වන්නැයි\s*දැනුම්|හදිසි\s*තත්ත්ව|ඇඳිරි\s*නීතිය)',
-        title_str if title else low
+        r'මුහුදු?\s*(?:රළු|ඛාදනය).{0,20}(?:අවදානම්|අනතුරු|නිවේදන)|ධීවර.{0,20}(?:අනතුරු|අවවාද|මුහුදු\s*නොයන)|'
+        r'වාන්\s*දොරටු|වාන්\s*දමයි|වාන්\s*දැමීම|ජලාශ.{0,24}(?:වාන්|මුදා\s*හැරේ|ජල\s*මට්ටම\s*ඉහළ)|'
+        r'වැව්?.{0,24}(?:වාන්|බැම්ම.{0,15}අවදානම්|පිටාර)|'
+        r'අධික\s*වැසි\s*අවදානම්|ඉවත්\s*වන්නැයි\s*දැනුම්|හදිසි\s*තත්ත්ව|ඇඳිරි\s*නීතිය|ලැව්\s*ගිනි|ගෑස්\s*කාන්දු)',
+        lead_str
     ))
 
 def is_citizen_price_or_impact(text):
     return bool(re.search(
-        r'(ඉන්ධන\s*මිල|පෙට්‍රල්\s*මිල|ඩීසල්\s*මිල|ගෑස්\s*මිල|ලිට්‍රෝ\s*ගෑස්|ලාෆ්ස්\s*ගෑස්|බොරතෙල්\s*මිල|'
+        r'(ඉන්ධන\s*මිල|පෙට්‍රල්\s*මිල|ඩීසල්\s*මිල|තෙල්\s*මිල|භූමිතෙල්\s*මිල|ඔක්ටේන්|'
+        r'සිපෙට්කෝ|\bceypetco\b|\bioc\b|සිනොපෙක්|\bsinopec\b|'
+        r'ඉන්ධන\s*(?:හිඟය|පෝලිම්|සලාක|නිකුත්|සංශෝධන)|'
+        r'ගෑස්\s*(?:මිල|හිඟය|සංශෝධන)|ලිට්‍රෝ\s*ගෑස්|ලාෆ්ස්\s*ගෑස්|බොරතෙල්\s*මිල|'
         r'බඩු\s*මිල|පාන්\s*මිල|බේකරි\s*නිෂ්පාදන|සහල්\s*මිල|හාල්\s*මිල|බිත්තර\s*මිල|අල\s*සහ\s*ලූනු|'
+        r'කිරිපිටි\s*මිල|සීනි\s*මිල|එළවළු\s*මිල|ඖෂධ\s*මිල|ජීවන\s*වියදම|'
         r'විශේෂ\s*වෙළඳ\s*භාණ්ඩ\s*බදු|ආනයනික.*බද්ද|ආනයන\s*බදු|වැට්\s*බදු|\bVAT\b|TIN\b|ටින්\s*අංක|'
-        r'දේශීය\s*ආදායම්|ආදායම්\s*බදු|උද්ධමනය|මහ\s*බැංකු\s*(?:තීරණ|පොලී|වාර්තා)|පොලී\s*අනුපාත|'
+        r'දේශීය\s*ආදායම්|ආදායම්\s*බදු|උද්ධමන|මහ\s*බැංකු\s*(?:තීරණ|පොලී|වාර්තා)|පොලී\s*අනුපාත|'
         r'ඩොලරයේ\s*(?:මිල|අගය)|විදුලි\s*(?:ගාස්තු|බිල|කප්පාදු|සංශෝධන|යෝජනා)|ජල\s*(?:ගාස්තු|බිල|කප්පාදු|සංශෝධන)|'
         r'මහජන\s*උපයෝගිතා|PUCSL\b|ගාස්තු\s*(?:සංශෝධන|යෝජනා)|මිල\s*(?:සංශෝධන|යෝජනා)|'
         r'බස්\s*(?:ගාස්තු|වර්ජන)|දුම්රිය\s*(?:ගාස්තු|වර්ජන|ධාවනය\s*නැවතේ|ප්‍රමාද|පීලි\s*පනියි)|'
@@ -305,9 +342,9 @@ def is_space_or_science_news(text):
         re.I
     ))
 
-def is_severe_accident_or_fatal(text, title=""):
+def is_severe_accident_or_fatal(text, title="", summary=""):
     value = str(text or '')
-    title_str = str(title or '')
+    lead_str = f"{title} {summary}".strip() or value
     # Exclude funeral/obituary follow-up articles so they don't trigger breaking accident alerts
     if re.search(r'(අවසන්\s*කටයුතු|අවසන්\s*ගමන්|ආදාහන|භූමදාන|නිසල\s*දේහය)', value, re.I):
         return False
@@ -317,13 +354,76 @@ def is_severe_accident_or_fatal(text, title=""):
         r'(මාරක\s*(?:රිය|දුම්රිය)\s*අනතුර|ගැටී.*(?:මරුට|ජීවිතක්ෂයට)|අනතුරකින්.*(?:මරුට|ජීවිතක්ෂයට)|'
         r'පුද්ගලයින්.*(?:මරුට|ජීවිතක්ෂයට)|ළමයෙකු\s*මරුට|මහා\s*ගින්න|ගින්නක්\s*හටගනී|'
         r'ප්‍රධාන\s*මාර්ගය\s*වැසේ|ගමනාගමනය\s*ඇනහිටී)',
-        title_str or value,
+        lead_str,
+        re.I
+    ))
+
+def is_road_closure_or_traffic(text, title="", summary=""):
+    value = str(text or '')
+    if is_foreign_only(value):
+        return False
+    lead_str = f"{title} {summary}".strip() or value
+    return bool(re.search(
+        r'(මාර්ග\s*වැසීම්|මාර්ගය\s*වසා\s*දැමේ|මාර්ග\s*වසා|ප්‍රධාන\s*මාර්ගය\s*වැසේ|'
+        r'පාර\s*වැසේ|පාර\s*වසා|අධිවේගී\s*මාර්ගය\s*(?:වැසේ|වසා|අවහිර)|'
+        r'රථවාහන\s*ගමනාගමනය\s*(?:වසා|නතර|ඇනහිටී|සීමා|අත්හිටුව)|'
+        r'මාර්ගය\s*අවහිර|ගමනාගමනය\s*ඇනහිටී|පස්\s*කඳු.{0,20}මාර්ග|ගල්\s*පෙරළී.{0,20}මාර්ග|'
+        r'දුම්රිය\s*මාර්ගය\s*(?:අවහිර|වැසේ))',
+        lead_str,
+        re.I
+    ))
+
+def is_important_death(text, title="", summary=""):
+    value = str(text or '')
+    if re.search(r'(අවසන්\s*කටයුතු|අවසන්\s*ගමන්|ආදාහන|භූමදාන|නිසල\s*දේහය)', value, re.I):
+        return False
+    lead_str = f"{title} {summary}".strip() or value
+    has_death = bool(re.search(
+        r'(අභාවප්‍රාප්ත|දිවියෙන්\s*සමුගනී|අපවත්\s*වෙයි|අවසන්\s*හුස්ම|මිය\s*යයි|ජීවිතක්ෂයට|මරුට)',
+        lead_str,
+        re.I
+    ))
+    if not has_death:
+        return False
+    notable_figure = bool(re.search(
+        r'(ප්‍රවීණ|ජනප්‍රිය|සම්මානලාභී|ලෝක\s*ප්‍රකට|ජාතික\s*කණ්ඩායමේ|'
+        r'හිටපු\s*(?:ජනාධිපති|අගමැති|අමාත්‍ය|කථානායක|මන්ත්‍රී)|'
+        r'අමාත්‍ය|මන්ත්‍රී|මහනායක|නාහිමි|අනුනායක|හිමිපාණන්|'
+        r'රංගන\s*ශිල්පී|කලාකරු|ගායක|ගායිකා|නළු|නිළි|මාධ්‍යවේදී|විද්වත්|මහාචාර්ය|විශේෂඥ\s*වෛද්‍ය|පොලිස්පති|හමුදාපති)',
+        lead_str,
+        re.I
+    ))
+    multi_fatality = bool(re.search(
+        r'(?:පුද්ගලයින්|දෙනෙකු|දෙනෙක්)\s*(?:\d+|කිහිප).{0,25}(?:මරුට|ජීවිතක්ෂයට|මිය\s*යයි)',
+        lead_str,
+        re.I
+    ))
+    return notable_figure or multi_fatality
+
+def is_major_war_or_geopolitical(text):
+    return bool(re.search(
+        r'(යුද්ධය\s*(?:උග්‍ර|ඇරඹේ|තීව්‍ර)|යුද\s*(?:තත්ත්ව|ගැටුම්)|'
+        r'මිසයිල\s*ප්‍රහාර|ගුවන්\s*ප්‍රහාර|න්‍යෂ්ටික\s*(?:අවදානම්|ප්‍රහාර)|'
+        r'මැදපෙරදිග\s*(?:යුද|ගැටුම්|අර්බුද)|හෝමූස්\s*සමුද්‍ර\s*සන්ධිය)',
+        str(text or ''),
+        re.I
+    ))
+
+def is_major_state_loss_or_corruption(text):
+    return bool(re.search(
+        r'(රාජ්‍ය\s*(?:දේපළ|මුදල්|ආයතන).{0,30}(?:හානි|අලාභ|පාඩු|වංචා|අවභාවිත)|'
+        r'මහජන\s*දේපළ\s*(?:හානි|විනාශ)|'
+        r'රජයට\s*(?:රුපියල්\s*)?(?:කෝටි|බිලියන|මිලියන).{0,30}(?:පාඩු|අලාභ|හානි)|'
+        r'(?:කෝප්\s*කමිටු|\bCOPE\b|\bCOPA\b|විගණකාධිපති\s*වාර්තා).{0,40}(?:කෝටි|බිලියන|පාඩු|අලාභ|වංචා|අවභාවිත))',
+        str(text or ''),
         re.I
     ))
 
 def calculate_importance(article):
-    text = f"{article.get('title', '')} {article.get('summary', '')} {article.get('content', '')}"
     title = article.get('title', '')
+    summary = article.get('summary', '')
+    content = article.get('content', '')
+    text = f"{title} {summary} {content}"
     score = 30
     reasons = []
 
@@ -355,14 +455,24 @@ def calculate_importance(article):
         reasons.append("ceremonial_fluff")
 
     # 3. Life Safety, Catastrophic Emergencies & Severe Warnings (+65)
-    if is_emergency_news(text, title):
+    emergency = is_emergency_news(text, title, summary)
+    if emergency:
         score += 65
         reasons.append("life_safety")
 
-    # 4. Severe Road Accidents & Fatal Disasters (+55)
-    if is_severe_accident_or_fatal(text, title):
+    # 4. Severe Road Accidents, Road Closures & Fatal Disasters (+55)
+    if is_severe_accident_or_fatal(text, title, summary):
         score += 55
         reasons.append("fatal_or_severe_accident")
+
+    if is_road_closure_or_traffic(text, title, summary):
+        score += 55
+        reasons.append("road_closure_or_traffic")
+
+    # 4b. Important Deaths & Prominent Figure Obituaries (+50)
+    if is_important_death(text, title, summary):
+        score += 50
+        reasons.append("important_death")
 
     # 5. Citizen Financial, Cost of Living, Prices, Taxes & Utility Tariffs (+55 to +70)
     if is_citizen_price_or_impact(text):
@@ -396,12 +506,33 @@ def calculate_importance(article):
         score += 45
         reasons.append("breaking_news")
 
-    # 8. Weather Forecasts & Climate Warnings (+42)
-    if re.search(r'(කාලගුණ\s*විද්‍යා|කාලගුණ\s*නිවේදන|කාලගුණ\s*අනාවැකි|තැනින්\s*තැන\s*වැසි|පළාත්\s*රැසකට.*වැසි|ගිගුරුම්\s*සහිත\s*වැසි|තද\s*වැසි|අධික\s*වැසි|මිලිමීටර්\s*\d+|මි\.මී\s*\d+|අකුණු\s*අනතුරු|වායු\s*ගුණාත්මක|අධික\s*උෂ්ණත්ව|මුහුදු\s*රළු)', text, re.I):
+    # 8. Weather Forecasts, Storms, Reservoirs, Sea & Temperature Alerts (+42)
+    if re.search(
+        r'(කාලගුණ\s*විද්‍යා|කාලගුණ\s*නිවේදන|කාලගුණ\s*අනාවැකි|තැනින්\s*තැන\s*වැසි|පළාත්\s*රැසකට.*වැසි|'
+        r'ගිගුරුම්\s*සහිත\s*වැසි|තද\s*වැසි|අධික\s*වැසි|මිලිමීටර්\s*\d+|මි\.මී\s*\d+|අකුණු\s*අනතුරු|'
+        r'වායු\s*ගුණාත්මක|අධික\s*උෂ්ණත්ව|උෂ්ණත්වය\s*(?:ඉහළ|පහළ|අංශක|\d+)|උණුසුම්\s*(?:කාලගුණ|තත්ත්ව|අවවාද)|'
+        r'දැඩි\s*උණුසුම|සෙල්සියස්|°C|අවවාදාත්මක\s*නිවේදන|'
+        r'මුහුදු\s*රළු|මුහුද\s*රළු|මුහුදු\s*ඛාදනය|රළ\s*පහර|'
+        r'සුළි\s*කුණාටු|කුණාටු|අඩු\s*පීඩන\s*කලාප|පීඩන\s*අවපාත|තද\s*සුළං|සුළං\s*තත්ත්ව|'
+        r'ගංවතුර|වාන්\s*දොරටු|වාන්\s*දමයි|ජලාශ.{0,24}(?:වාන්|ජල\s*මට්ටම|පිරී|විවෘත)|'
+        r'වැව්?.{0,24}(?:වාන්|ජල\s*මට්ටම|පිරී|විවෘත)|භූ\s*චලන|භූමිකම්පා)',
+        text,
+        re.I
+    ):
         score += 42
         reasons.append("weather_alert")
 
-    # 9. Major Crimes, Big Scams & National Security (+35)
+    # 8b. Major War Escalations & Geopolitical / Oil Crises (+45)
+    if is_major_war_or_geopolitical(text):
+        score += 45
+        if "foreign_context" in reasons:
+            score += 25  # Allow major war/oil/global crisis alerts to clear notification threshold
+        reasons.append("major_war_or_geopolitical")
+
+    # 9. Major Crimes, Big Scams, State Losses & National Security (+35 to +40)
+    if is_major_state_loss_or_corruption(text):
+        score += 40
+        reasons.append("major_state_loss")
     if re.search(r'(මුදල්\s*වංචා|රුපියල්\s*කෝටි|රුපියල්\s*ලක්ෂ|ලක්ෂ\s*ගණනින්|බැංකු\s*ගිණුම්|online\s*වංචා|whatsapp.*වංචා|තෑගි\s*පාර්සල්.*වංචා|රන්\s*භාණ්ඩ\s*කොල්ල|මහා\s*පරිමාණ\s*(මත්ද්‍රව්‍ය|කොල්ල|හොරකම්)|සයිබර්\s*ප්‍රහාර|දැවැන්ත\s*හොරකම|අල්ලස්\s*හෝ\s*දූෂණ|CID\b|TID\b|විශේෂ\s*කාර්ය\s*බලකා|නෞකා\s*අනතුර)', text, re.I):
         score += 35
         reasons.append("crime_or_scam")
@@ -451,7 +582,7 @@ def calculate_importance(article):
 
     score = max(0, min(100, score))
     tier = "feed_only"
-    if is_emergency_news(text, title):
+    if emergency:
         tier = "emergency"
     elif score >= HERA_CONFIG["urgent_threshold"] or "breaking_news" in reasons:
         tier = "urgent"
@@ -1150,6 +1281,8 @@ def send_fcm_notification(article):
         from firebase_admin import messaging
         clean_title = article['title'][:120]
         clean_summary = (article.get('summary') or article.get('category') or 'අලුත් පුවතක්')[:180]
+        if article.get('importance_tier') == 'emergency' and not clean_title.startswith('🚨'):
+            clean_title = f"🚨 {clean_title}"[:120]
         body = clean_summary[:120] or clean_title[:120]
         safe_image = article.get('image_url') or ""
 
