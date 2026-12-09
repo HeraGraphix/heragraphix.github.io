@@ -89,10 +89,11 @@
     "source_url": "https://sinhala.adaderana.lk/news/255923",
     "time_verified": true,
     "is_top_story": false,
-    "importance_score": 0,
-    "importance_tier": "feed_only",
+    "importance_score": 100,
+    "importance_tier": "emergency",
     "importance_reasons": [
-      "ceremonial_fluff"
+      "life_safety",
+      "weather_alert"
     ],
     "first_seen_ms": 1796818558816
   },
@@ -129,10 +130,11 @@
     "source_url": "https://sinhala.adaderana.lk/news/255908",
     "time_verified": true,
     "is_top_story": false,
-    "importance_score": 95,
+    "importance_score": 100,
     "importance_tier": "emergency",
     "importance_reasons": [
-      "life_safety"
+      "life_safety",
+      "weather_alert"
     ],
     "first_seen_ms": 1796798753745
   },
@@ -169,10 +171,11 @@
     "source_url": "https://sinhala.adaderana.lk/news/255906",
     "time_verified": true,
     "is_top_story": false,
-    "importance_score": 95,
+    "importance_score": 100,
     "importance_tier": "emergency",
     "importance_reasons": [
-      "life_safety"
+      "life_safety",
+      "weather_alert"
     ],
     "first_seen_ms": 1796798753745
   },
@@ -190,9 +193,11 @@
     "source_url": "https://sinhala.adaderana.lk/news/255905",
     "time_verified": true,
     "is_top_story": false,
-    "importance_score": 30,
-    "importance_tier": "feed_only",
-    "importance_reasons": [],
+    "importance_score": 80,
+    "importance_tier": "urgent",
+    "importance_reasons": [
+      "important_death"
+    ],
     "first_seen_ms": 1796798753745
   },
   {
@@ -209,9 +214,10 @@
     "source_url": "https://sinhala.adaderana.lk/news/255904",
     "time_verified": true,
     "is_top_story": false,
-    "importance_score": 65,
-    "importance_tier": "high",
+    "importance_score": 100,
+    "importance_tier": "urgent",
     "importance_reasons": [
+      "weather_alert",
       "crime_or_scam"
     ],
     "first_seen_ms": 1796798753745
@@ -263,7 +269,7 @@
     "image_url": "https://cdn.newsfirst.lk/sinhala-uploads/2026/12/New%20Project-629497_850x460.jpg",
     "published_at": "2026-12-09 08:43:00",
     "published_at_ms": 1796785980000,
-    "fetched_at_ms": 1796821248919,
+    "fetched_at_ms": 1796822137362,
     "source_name": "News 1st",
     "source_url": "https://sinhala.newsfirst.lk/2026/12/09/%e0%b6%a2%e0%b7%8f%e0%b6%ad%e0%b7%8a%e2%80%8d%e0%b6%ba%e0%b6%b1%e0%b7%8a%e0%b6%ad%e0%b6%bb-%e0%b6%af%e0%b7%96%e0%b7%82%e0%b6%ab-%e0%b7%80%e0%b7%92%e0%b6%bb%e0%b7%9d",
     "time_verified": true,
@@ -282,7 +288,7 @@
     "image_url": "https://cdn.newsfirst.lk/sinhala-uploads/2026/12/6cd693a6-rain--499296-627004_850x460-627468_850x460-629491_850x460.jpg",
     "published_at": "2026-12-09 08:40:00",
     "published_at_ms": 1796785800000,
-    "fetched_at_ms": 1796821248919,
+    "fetched_at_ms": 1796822137362,
     "source_name": "News 1st",
     "source_url": "https://sinhala.newsfirst.lk/2026/12/09/%e0%b6%85%e0%b6%af-09-%e2%81%a3%e0%b6%b4%e0%b7%99-%e0%b7%80-6-00-%e0%b6%85%e0%b7%80%e0%b7%83",
     "time_verified": true,
@@ -301,14 +307,15 @@
     "image_url": "https://cdn.newsfirst.lk/sinhala-uploads/2026/12/ec6e9412-rain-533022-629485_850x460.jpg",
     "published_at": "2026-12-09 08:37:00",
     "published_at_ms": 1796785620000,
-    "fetched_at_ms": 1796821248920,
+    "fetched_at_ms": 1796822137362,
     "source_name": "News 1st",
     "source_url": "https://sinhala.newsfirst.lk/2026/12/09/%e0%b6%9a%e0%b7%8f%e0%b6%b1%e0%b7%92-%e0%b7%83%e0%b7%94%e0%b7%85%e0%b7%92-%e0%b6%9a%e0%b7%94%e0%b6%ab%e0%b7%94%e0%b7%8f%e0%b6%a7%e0%b7%94%e0%b7%80%e0%b7%9a",
     "time_verified": true,
     "is_top_story": false,
-    "importance_score": 72,
-    "importance_tier": "high",
+    "importance_score": 100,
+    "importance_tier": "emergency",
     "importance_reasons": [
+      "life_safety",
       "weather_alert"
     ],
     "first_seen_ms": 1796786147541
@@ -322,7 +329,7 @@
     "image_url": "https://cdn.newsfirst.lk/sinhala-uploads/2026/12/Exam-629461_850x460-629479_850x460.jpg",
     "published_at": "2026-12-09 08:34:00",
     "published_at_ms": 1796785440000,
-    "fetched_at_ms": 1796821248920,
+    "fetched_at_ms": 1796822137362,
     "source_name": "News 1st",
     "source_url": "https://sinhala.newsfirst.lk/2026/12/09/%e0%b6%b4%e0%b7%8a%e2%80%8d%e0%b6%bb%e0%b7%81%e0%b7%8a%e0%b6%b1-%e0%b6%b4%e0%b6%ad%e0%b7%8a%e2%80%8d%e0%b6%bb-%e0%b7%80%e0%b7%92%e0%b7%81%e0%b7%9a%e0%b7%82",
     "time_verified": true,
@@ -384,9 +391,11 @@
     "source_url": "https://sinhala.adaderana.lk/news/255894",
     "time_verified": true,
     "is_top_story": false,
-    "importance_score": 30,
-    "importance_tier": "feed_only",
-    "importance_reasons": [],
+    "importance_score": 95,
+    "importance_tier": "emergency",
+    "importance_reasons": [
+      "life_safety"
+    ],
     "first_seen_ms": 1796786156365
   },
   {
@@ -518,7 +527,7 @@
     "image_url": "https://cdn.newsfirst.lk/sinhala-uploads/2026/12/New%20Project%20(8)-629473_650x250.jpg",
     "published_at": "2026-12-08 22:15:00",
     "published_at_ms": 1796748300000,
-    "fetched_at_ms": 1796821248920,
+    "fetched_at_ms": 1796822137362,
     "source_name": "News 1st",
     "source_url": "https://sinhala.newsfirst.lk/2026/12/08/%e0%b6%bb%e0%b6%9b%e0%b7%92%e0%b6%ad-%e0%b6%a0%e0%b6%bb%e0%b7%92%e0%b6%ad%e0%b7%8a-%e0%b7%80%e0%b6%bb%e0%b7%94%e0%b7%82-%e0%b6%91%e0%b6%bb%e0%b7%99%e0%b7%84",
     "time_verified": true,
@@ -537,7 +546,7 @@
     "image_url": "https://cdn.newsfirst.lk/sinhala-uploads/2026/12/New%20Project%20(7)-629467_650x250.jpg",
     "published_at": "2026-12-08 22:10:00",
     "published_at_ms": 1796748000000,
-    "fetched_at_ms": 1796821248920,
+    "fetched_at_ms": 1796822137362,
     "source_name": "News 1st",
     "source_url": "https://sinhala.newsfirst.lk/2026/12/08/%e0%b6%85%e0%b6%bb%e0%b7%8a%e0%b6%a0%e0%b7%94%e0%b6%b1%e0%b7%8f%e0%b6%9c%e0%b7%9a-%e0%b6%b4%e0%b7%94%e0%b6%bb%e0%b6%b4%e0%b7%8a%e0%b6%b4%e0%b7%8f%e0%b6%a9%e0%b7%94%e0%b7%80",
     "time_verified": true,
@@ -658,9 +667,12 @@
     "source_url": "https://sinhala.adaderana.lk/news/255877",
     "time_verified": true,
     "is_top_story": false,
-    "importance_score": 30,
-    "importance_tier": "feed_only",
-    "importance_reasons": [],
+    "importance_score": 100,
+    "importance_tier": "emergency",
+    "importance_reasons": [
+      "life_safety",
+      "weather_alert"
+    ],
     "first_seen_ms": 1796739357692
   },
   {
@@ -748,7 +760,7 @@
     "image_url": "https://cdn.newsfirst.lk/sinhala-uploads/2026/12/e846d8c0-cabinet-4[1]-495453-624783-629455_650x250.jpg",
     "published_at": "2026-12-08 15:50:00",
     "published_at_ms": 1796725200000,
-    "fetched_at_ms": 1796821248920,
+    "fetched_at_ms": 1796822137362,
     "source_name": "News 1st",
     "source_url": "https://sinhala.newsfirst.lk/2026/12/08/08-12-2026-%e0%b6%af%e0%b7%92%e0%b6%b1%e0%b6%a7-%e0%b6%85%e0%b6%af%e0%b7%8f%e0%b7%85",
     "time_verified": true,
@@ -816,10 +828,11 @@
     "source_url": "https://sinhala.adaderana.lk/news/255863",
     "time_verified": true,
     "is_top_story": false,
-    "importance_score": 95,
+    "importance_score": 100,
     "importance_tier": "emergency",
     "importance_reasons": [
-      "life_safety"
+      "life_safety",
+      "weather_alert"
     ],
     "first_seen_ms": 1796726754797
   },
@@ -837,10 +850,11 @@
     "source_url": "https://sinhala.adaderana.lk/news/255862",
     "time_verified": true,
     "is_top_story": false,
-    "importance_score": 0,
-    "importance_tier": "feed_only",
+    "importance_score": 60,
+    "importance_tier": "emergency",
     "importance_reasons": [
-      "political_statement"
+      "political_statement",
+      "life_safety"
     ],
     "first_seen_ms": 1796726754797
   },
@@ -891,7 +905,7 @@
     "image_url": "https://cdn.newsfirst.lk/sinhala-uploads/2026/12/76c7177a-6f107527-arrest-handcuffs1_crop-515557-629204_850x460-629448_650x250.jpg",
     "published_at": "2026-12-08 11:27:00",
     "published_at_ms": 1796709420000,
-    "fetched_at_ms": 1796821248920,
+    "fetched_at_ms": 1796822137362,
     "source_name": "News 1st",
     "source_url": "https://sinhala.newsfirst.lk/2026/12/08/%e0%b6%b1%e0%b7%93%e0%b6%ad%e0%b7%92%e0%b7%80%e0%b7%92%e0%b6%bb%e0%b7%9d%e0%b6%b0%e0%b7%93%e0%b7%80-%e0%b6%b0%e0%b7%93%e0%b7%80%e0%b6%bb-%e0%b6%9a%e0%b6%a7%e0%b6%ba",
     "time_verified": true,
@@ -934,9 +948,12 @@
     "source_url": "https://sinhala.newsfirst.lk/2026/12/08/%e0%b6%9a%e0%b6%bd%e0%b7%8f-%e0%b6%94%e0%b6%ba%e0%b7%9a-%e0%b6%a2%e0%b6%bd-%e0%b6%b8%e0%b6%a7%e0%b7%8a%e0%b6%a7%e0%b6%b8-%e0%b6%9c%e0%b6%82%e0%b7%80",
     "time_verified": true,
     "is_top_story": false,
-    "importance_score": 30,
-    "importance_tier": "feed_only",
-    "importance_reasons": [],
+    "importance_score": 100,
+    "importance_tier": "emergency",
+    "importance_reasons": [
+      "life_safety",
+      "weather_alert"
+    ],
     "first_seen_ms": 1796709646689
   },
   {
@@ -953,9 +970,10 @@
     "source_url": "https://sinhala.newsfirst.lk/2026/12/08/%e0%b7%84%e0%b6%af%e0%b7%92%e0%b7%83%e0%b7%92-%e0%b6%86%e0%b6%b4%e0%b6%af%e0%b7%8f-%e0%b6%ad%e0%b6%ad%e0%b7%8a%e0%b6%ad%e0%b7%8a%e0%b7%80%e0%b6%ba%e0%b6%b1%e0%b7%8a",
     "time_verified": true,
     "is_top_story": false,
-    "importance_score": 72,
-    "importance_tier": "high",
+    "importance_score": 100,
+    "importance_tier": "emergency",
     "importance_reasons": [
+      "life_safety",
       "weather_alert"
     ],
     "first_seen_ms": 1796709646689
@@ -1016,6 +1034,7 @@
     "importance_tier": "emergency",
     "importance_reasons": [
       "life_safety",
+      "weather_alert",
       "sports_news"
     ],
     "first_seen_ms": 1796707844642
@@ -1261,7 +1280,7 @@
     "image_url": "https://cdn.newsfirst.lk/sinhala-uploads/2026/12/New%20Project-629391_850x460.jpg",
     "published_at": "2026-12-07 17:33:00",
     "published_at_ms": 1796644980000,
-    "fetched_at_ms": 1796821251683,
+    "fetched_at_ms": 1796822139922,
     "source_name": "News 1st",
     "source_url": "https://sinhala.newsfirst.lk/2026/12/07/%e0%b7%81%e0%b7%8a%e2%80%8d%e0%b6%bb%e0%b7%93-%e0%b6%bd%e0%b6%82%e0%b6%9a%e0%b7%8f-%e0%b6%9a%e0%b7%8a%e2%80%8d%e0%b6%bb%e0%b7%92%e0%b6%9a%e0%b6%a7%e0%b7%8a",
     "time_verified": true,
@@ -1287,10 +1306,11 @@
     "source_url": "https://sinhala.adaderana.lk/news/255805",
     "time_verified": true,
     "is_top_story": false,
-    "importance_score": 95,
+    "importance_score": 100,
     "importance_tier": "emergency",
     "importance_reasons": [
-      "life_safety"
+      "life_safety",
+      "weather_alert"
     ],
     "first_seen_ms": 1796643059400
   },
@@ -1308,10 +1328,11 @@
     "source_url": "https://sinhala.adaderana.lk/news/255804",
     "time_verified": true,
     "is_top_story": false,
-    "importance_score": 95,
+    "importance_score": 100,
     "importance_tier": "emergency",
     "importance_reasons": [
-      "life_safety"
+      "life_safety",
+      "weather_alert"
     ],
     "first_seen_ms": 1796643059401
   },
@@ -1348,9 +1369,10 @@
     "source_url": "https://sinhala.adaderana.lk/news/255803",
     "time_verified": true,
     "is_top_story": false,
-    "importance_score": 72,
-    "importance_tier": "high",
+    "importance_score": 100,
+    "importance_tier": "emergency",
     "importance_reasons": [
+      "life_safety",
       "weather_alert"
     ],
     "first_seen_ms": 1796643059401
@@ -1449,9 +1471,11 @@
     "source_url": "https://sinhala.adaderana.lk/news/255782",
     "time_verified": true,
     "is_top_story": false,
-    "importance_score": 30,
-    "importance_tier": "feed_only",
-    "importance_reasons": [],
+    "importance_score": 95,
+    "importance_tier": "emergency",
+    "importance_reasons": [
+      "life_safety"
+    ],
     "first_seen_ms": 1796619666057
   },
   {
@@ -1565,9 +1589,10 @@
     "source_url": "https://sinhala.newsfirst.lk/2026/12/07/%e0%b6%85%e0%b6%af-%e0%b6%9a%e0%b7%8f%e0%b6%bd%e0%b6%9c%e0%b7%94%e0%b6%ab-%e0%b6%ad%e0%b6%ad%e0%b7%8a%e0%b6%ad%e0%b7%8a%e0%b7%80%e0%b6%ba",
     "time_verified": true,
     "is_top_story": false,
-    "importance_score": 72,
-    "importance_tier": "high",
+    "importance_score": 100,
+    "importance_tier": "emergency",
     "importance_reasons": [
+      "life_safety",
       "weather_alert"
     ],
     "first_seen_ms": 1796609731100
@@ -1729,9 +1754,10 @@
     "source_url": "https://sinhala.newsfirst.lk/2026/12/06/%e0%b6%85%e0%b6%a9%e0%b7%94%e0%b6%b4%e0%b7%93%e0%b6%a9%e0%b6%b1-%e0%b6%9a%e0%b6%bd%e0%b7%8f%e0%b6%b4%e0%b6%ba-%e0%b7%84%e0%b7%99%e0%b6%a7-%e0%b6%b4%e0%b7%93",
     "time_verified": true,
     "is_top_story": false,
-    "importance_score": 87,
-    "importance_tier": "urgent",
+    "importance_score": 100,
+    "importance_tier": "emergency",
     "importance_reasons": [
+      "life_safety",
       "weather_alert",
       "sports_news"
     ],
@@ -1751,30 +1777,12 @@
     "source_url": "https://sinhala.adaderana.lk/news/255765",
     "time_verified": true,
     "is_top_story": false,
-    "importance_score": 30,
-    "importance_tier": "feed_only",
-    "importance_reasons": [],
-    "first_seen_ms": 1796583286673
-  },
-  {
-    "id": "newsfirst_රුමේෂ්-තරංග‌ගෙන්-50ව",
-    "title": "රුමේෂ් තරංග‌ගෙන් නව තරගාවලි වාර්තාවක්",
-    "category": "ක්‍රීඩා පුවත්",
-    "summary": "හෙල්ල විසි කිරීමේ ලොව අංක එකේ ක්‍රීඩක ශ්‍රී ලංකාවේ රුමේෂ් තරංග මෙවර ජාතික මහා ක්‍රීඩා උළෙලේ නව තරගාවලි වාර්තාවක් පිහිටු විය.ඒ අද(06",
-    "content": "හෙල්ල විසි කිරීමේ ලොව අංක එකේ ක්‍රීඩක ශ්‍රී ලංකාවේ රුමේෂ් තරංග මෙවර ජාතික මහා ක්‍රීඩා උළෙලේ නව තරගාවලි වාර්තාවක් පිහිටු විය.ඒ අද(06",
-    "image_url": "https://cdn.newsfirst.lk/sinhala-uploads/2026/12/New%20Project%20(1)-629328_650x250.png",
-    "published_at": "2026-12-06 18:33:00",
-    "published_at_ms": 1796562180000,
-    "fetched_at_ms": 1796821251683,
-    "source_name": "News 1st",
-    "source_url": "https://sinhala.newsfirst.lk/2026/12/06/%e0%b6%bb%e0%b7%94%e0%b6%b8%e0%b7%9a%e0%b7%82%e0%b7%8a-%e0%b6%ad%e0%b6%bb%e0%b6%82%e0%b6%9c%e2%80%8c%e0%b6%9c%e0%b7%99%e0%b6%b1%e0%b7%8a-50%e0%b7%80",
-    "time_verified": true,
-    "is_top_story": false,
-    "importance_score": 45,
-    "importance_tier": "feed_only",
+    "importance_score": 100,
+    "importance_tier": "emergency",
     "importance_reasons": [
-      "sports_news"
+      "life_safety",
+      "weather_alert"
     ],
-    "first_seen_ms": 1796562934631
+    "first_seen_ms": 1796583286673
   }
 ]
