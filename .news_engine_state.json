@@ -1,7 +1,7 @@
 {
   "budget_day": "2026-12-10",
   "daily_count": 0,
-  "budget_hour": "2026-12-10-06",
+  "budget_hour": "2026-12-10-07",
   "hourly_count": 0,
   "last_notification_ms": 1796835651929,
   "recent_notified_keys": [
@@ -309,7 +309,7 @@
     "\u0dc0\u0dcf\u0dba\u0dd4 \u0daf\u0dd6\u0dc2\u0dab\u0dba \u0d89\u0dc4\u0dc5 \u0dba\u0dcf\u0db8 \u0dc4\u0dda\u0dad\u0dd4\u0dc0\u0dd9\u0db1\u0dca \u0db8\u0dd4\u0dc4\u0dd4\u0dab\u0dd4 \u0d86\u0dc0\u0dbb\u0dab \u0db4\u0dc5\u0db3\u0dd2\u0db1\u0dca\u0db1\u0dd0\u0dba\u0dd2 \u0daf\u0dd0\u0db1\u0dd4\u0db8\u0dca\u0daf\u0dd3\u0db8\u0d9a\u0dca",
     "\u0d85\u0daf \u0d9a\u0dcf\u0dbd\u0d9c\u0dd4\u0dab \u0dad\u0dad\u0dca\u0dad\u0dca\u0dc0\u0dba"
   ],
-  "last_successful_scan_ms": 1796865330201,
+  "last_successful_scan_ms": 1796866236104,
   "last_source_counts": {
     "newsfirst": 20,
     "itn": 0,
