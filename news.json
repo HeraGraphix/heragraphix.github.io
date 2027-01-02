@@ -932,7 +932,7 @@
     "image_url": "https://cdn.newsfirst.lk/sinhala-uploads/2026/12/remand-506561-630805_650x250.jpg",
     "published_at": "2026-12-31 22:25:00",
     "published_at_ms": 1798736100000,
-    "fetched_at_ms": 1798903856537,
+    "fetched_at_ms": 1798904745304,
     "source_name": "News 1st",
     "source_url": "https://sinhala.newsfirst.lk/2026/12/31/%e0%b7%83%e0%b6%ba%e0%b7%92%e0%b6%b6%e0%b6%bb%e0%b7%8a-%e0%b6%85%e0%b6%b4%e0%b6%bb%e0%b7%8f%e0%b6%b0-%e0%b6%9a%e0%b7%85%e0%b7%90%e0%b6%ba%e0%b7%92-%e0%b7%83",
     "time_verified": true,
@@ -1599,43 +1599,5 @@
       "political_statement"
     ],
     "first_seen_ms": 1798646472546
-  },
-  {
-    "id": "ad_256916",
-    "title": "මත්ද්‍රව්‍ය මර්දනය මේ යුගයේ ඉටු කළ යුතු අත්හළ නොහැකි ජාතික වගකීමක් - ජනපති",
-    "category": "දේශීය පුවත්",
-    "summary": "විෂ මත්ද්‍රව්‍ය උවදුරින් රට මුදා ගැනීමේ ජාතික මෙහෙයුම තවදුරටත් හුදෙක් රාජකාරියකට සීමා නොවන අතර, එය වත්මන් යුගයේදීම ඉටු කළ යුතු අත්හළ නොහැකි සමාජ වගකීමක් බව ජනාධිපති අනුර කුමාර දිසානායක මහතා අවධාරණය කළේය",
-    "content": "විෂ මත්ද්‍රව්‍ය උවදුරින් රට මුදා ගැනීමේ ජාතික මෙහෙයුම තවදුරටත් හුදෙක් රාජකාරියකට සීමා නොවන අතර, එය වත්මන් යුගයේදීම ඉටු කළ යුතු අත්හළ නොහැකි සමාජ වගකීමක් බව ජනාධිපති අනුර කුමාර දිසානායක මහතා අවධාරණය කළේය",
-    "image_url": "https://media.adaderanasinhala.lk/articles/256916/MediaFile_20261230_154207_101.jpg",
-    "published_at": "2026-12-30 21:12:06",
-    "published_at_ms": 1798645326941,
-    "fetched_at_ms": 1798677069300,
-    "source_name": "අද දෙරණ",
-    "source_url": "https://sinhala.adaderana.lk/news/256916",
-    "time_verified": true,
-    "is_top_story": false,
-    "importance_score": 30,
-    "importance_tier": "feed_only",
-    "importance_reasons": [],
-    "first_seen_ms": 1798646484008
-  },
-  {
-    "id": "ad_256917",
-    "title": "අම්බලන්වත්තේ වෙඩිතැබීමට ආ මෝටර්රථයේ රියදුරු දොඩන්දූවේදී STF අත්අඩංගුවට",
-    "category": "දේශීය පුවත්",
-    "summary": "ගාල්ල, අම්බලන්වත්ත ප්‍රදේශයේ අද (30) සවස සිදුවූ වෙඩිතැබීමට, වෙඩික්කරුවන් පැමිණි මෝටර්රථය හා එහි රියදුරු ගාල්ල, දොඩන්දූව ප්‍රදේශයේ මාර්ග බාධකයකදී පොලිස් විශේෂ කාර්ය බළකා (STF) නිලධාරීන් විසින් අත්අඩංගුවට ගෙන තිබේ",
-    "content": "ගාල්ල, අම්බලන්වත්ත ප්‍රදේශයේ අද (30) සවස සිදුවූ වෙඩිතැබීමට, වෙඩික්කරුවන් පැමිණි මෝටර්රථය හා එහි රියදුරු ගාල්ල, දොඩන්දූව ප්‍රදේශයේ මාර්ග බාධකයකදී පොලිස් විශේෂ කාර්ය බළකා (STF) නිලධාරීන් විසින් අත්අඩංගුවට ගෙන තිබේ",
-    "image_url": "https://media.adaderanasinhala.lk/articles/256917/MediaFile_20261230_160223_842.jpg",
-    "published_at": "2026-12-30 21:11:52",
-    "published_at_ms": 1798645312866,
-    "fetched_at_ms": 1798677069300,
-    "source_name": "අද දෙරණ",
-    "source_url": "https://sinhala.adaderana.lk/news/256917",
-    "time_verified": true,
-    "is_top_story": false,
-    "importance_score": 30,
-    "importance_tier": "feed_only",
-    "importance_reasons": [],
-    "first_seen_ms": 1798646484008
   }
 ]
